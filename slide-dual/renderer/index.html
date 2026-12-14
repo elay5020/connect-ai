@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>SlideDual</title>
+<style>
+  :root { --w: 240px; --accent: #4f9dff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#14161a; color:#e8eaed; font:14px/1.4 -apple-system,"Malgun Gothic",sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:10px; align-items:center; padding:10px 14px; background:#1d2026; border-bottom:1px solid #2b2f37; flex-wrap:wrap; }
+  button, select { background:#2b303a; color:inherit; border:1px solid #3a404c; border-radius:6px; padding:7px 12px; font:inherit; cursor:pointer; }
+  button:hover { background:#353b47; }
+  button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  #title { flex:1; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #status { color:#ffcc66; }
+  #grid { flex:1; overflow:auto; padding:16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--w),1fr)); gap:16px; align-content:start; }
+  .thumb { position:relative; cursor:pointer; border:3px solid transparent; border-radius:6px; background:#000; aspect-ratio:var(--ratio,16/9); overflow:hidden; }
+  .thumb canvas { width:100%; height:100%; display:block; }
+  .thumb:hover { border-color:#5c6370; }
+  .thumb.cur { border-color:var(--accent); box-shadow:0 0 0 2px rgba(79,157,255,.35); }
+  .thumb .n { position:absolute; left:6px; bottom:6px; background:rgba(0,0,0,.7); border-radius:4px; padding:1px 7px; font-size:12px; }
+  #empty { margin:auto; text-align:center; opacity:.6; font-size:18px; }
+  #drop { position:fixed; inset:0; background:rgba(79,157,255,.25); display:none; align-items:center; justify-content:center; font-size:28px; pointer-events:none; }
+  footer { padding:6px 14px; background:#1d2026; border-top:1px solid #2b2f37; opacity:.7; font-size:12px; }
+</style></head>
+<body>
+<header>
+  <button id="open">📂 파일 열기</button>
+  <button id="proj">🖥 확장 모니터 켜기</button>
+  <select id="disp" title="송출할 모니터"></select>
+  <button id="blank">⬛ 화면 끄기 (B)</button>
+  <label>크기 <input id="zoom" type="range" min="140" max="420" value="240"></label>
+  <span id="title"></span><span id="status"></span>
+</header>
+<div id="grid"><div id="empty">PPT / PDF 파일을 열거나<br>여기로 끌어다 놓으세요</div></div>
+<footer>썸네일 클릭 = 확장 모니터에 즉시 표시 · ←/→/Space 이동 · Home/End · B 화면 끄기 · 확장 모니터 창에서도 같은 키 사용 가능</footer>
+<div id="drop">📥 놓으면 열립니다</div>
+<script src="../node_modules/pdfjs-dist/build/pdf.min.js"></script>
+<script src="controller.js"></script>
+</body></html>
