@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, screen } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const ICON = path.join(__dirname, 'build', 'icon.png');
 const { execFile } = require('child_process');
 
 // ───────── 상태 ─────────
@@ -112,7 +113,7 @@ function openProjector() {
   const b = d ? d.bounds : { x: 80, y: 80, width: 960, height: 540 };
   proj = new BrowserWindow({
     x: b.x, y: b.y, width: b.width, height: b.height,
-    frame: !d, backgroundColor: '#000000', autoHideMenuBar: true, show: false,
+    icon: ICON, frame: !d, backgroundColor: '#000000', autoHideMenuBar: true, show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
   proj.loadFile(path.join(__dirname, 'renderer', 'projector.html'));
@@ -155,7 +156,7 @@ ipcMain.on('proj-query', notifyProjector);
 // ───────── 앱 시작 ─────────
 app.whenReady().then(() => {
   win = new BrowserWindow({
-    width: 1280, height: 800, title: 'SlideDual', backgroundColor: '#14161a',
+    width: 1280, height: 800, title: 'SlideDual', icon: ICON, backgroundColor: '#14161a',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
   win.setMenuBarVisibility(false);
